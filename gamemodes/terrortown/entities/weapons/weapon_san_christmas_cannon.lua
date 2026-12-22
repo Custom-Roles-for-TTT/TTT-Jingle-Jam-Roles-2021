@@ -137,7 +137,7 @@ function SWEP:SecondaryAttack()
             if not coal:IsValid() then return false end
             local ang = owner:EyeAngles()
             coal:SetAngles(ang)
-            coal:SetPos(owner:GetShootPos() + ang:Forward() * 50 + ang:Right() * 1 - ang:Up() * 1)
+            coal:SetPos(owner:GetShootPos() + ang:Forward() * 5 + ang:Right() * 1 - ang:Up() * 1)
             coal:SetOwner(owner)
             coal:Spawn()
             coal:SetColor(Color(128, 128, 128, 255))
