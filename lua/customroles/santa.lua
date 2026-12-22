@@ -49,9 +49,28 @@ ROLE.translations = {
     }
 }
 
+local santa_credits_starting
 local santa_random_presents = CreateConVar("ttt_santa_random_presents", 0, FCVAR_REPLICATED)
+cvars.AddChangeCallback("ttt_santa_random_presents", function(cvar, old, new)
+    if old == new then return end
+
+    -- If we're disabling this convar, make sure starting credits is locked to 1
+    if new ~= 1 and santa_credits_starting:GetInt() ~= 1 then
+        santa_credits_starting:SetInt(1)
+    end
+end)
 local santa_jesters_are_naughty = CreateConVar("ttt_santa_jesters_are_naughty", 1, FCVAR_REPLICATED)
 local santa_independents_are_naughty = CreateConVar("ttt_santa_independents_are_naughty", 0, FCVAR_REPLICATED)
+santa_credits_starting = CreateConVar("ttt_santa_credits_starting", "1", FCVAR_REPLICATED, "The number of credits the Santa starts with. Locked to 1 by design when \"ttt_santa_random_presents\" is 0")
+cvars.AddChangeCallback("ttt_santa_credits_starting", function(cvar, old, new)
+    if santa_random_presents:GetBool() then return end
+    if old == new then return end
+
+    if new ~= 1 then
+        ErrorNoHalt("Santa is designed to only have 1 credit")
+        santa_credits_starting:SetInt(1)
+    end
+end)
 CreateConVar("ttt_santa_shop_sync", 1, FCVAR_REPLICATED) -- This is generated automatically later but we want it on by default so we create it here first
 
 if CLIENT then
